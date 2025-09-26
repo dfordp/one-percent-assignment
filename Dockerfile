@@ -1,9 +1,11 @@
-FROM golang:1.22-alpine AS builder
+# Build stage
+FROM golang:1.24-alpine AS builder
 WORKDIR /app
 COPY . .
-RUN go mod init your-module && go mod tidy
+RUN go mod tidy
 RUN go build -o server ./cmd/server
 
+# Run stage
 FROM alpine:latest
 WORKDIR /root/
 COPY --from=builder /app/server .

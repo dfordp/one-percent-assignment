@@ -19,13 +19,18 @@ docker run -p 8080:8080 caching-proxy
 
 🔧 Config
 
-- CACHE_TTL — default 30s (time-to-live for cache entries)
+- CACHE_TTL — default 30s (time-to-live for cache entries).
+Example to override TTL:
+```bash
+go run ./cmd/server CACHE_TTL=1m 
+```
 
 📡 Endpoints
 
 - GET /posts/:id → fetch a post by ID
 - GET /todos/:id → fetch a todo by ID
 - POST /cache/clear → clear all cache entries
+- GET /cache/stats → view cache hits, misses, and current item count
 
 🧪 Example Usage
 ```bash
