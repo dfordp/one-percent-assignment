@@ -31,8 +31,8 @@ func main() {
 	r.SetTrustedProxies(nil) // silence proxy warning
 
 	// API routes with caching middleware
-	r.GET("/posts/:id", middleware.CacheMiddleware(c, ttl, true), api.GetPostHandler)
-	r.GET("/todos/:id", middleware.CacheMiddleware(c, ttl, true), api.GetTodoHandler)
+	r.GET("/posts/:id", CacheMiddleware(c, 30*time.Second, true, true), api.GetPostHandler)
+	r.GET("/todos/:id", CacheMiddleware(c, 30*time.Second, true, true), api.GetTodoHandler)
 
 	// Cache management endpoints
 	r.POST("/cache/clear", func(ctx *gin.Context) {
